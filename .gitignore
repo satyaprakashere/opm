@@ -1,0 +1,11 @@
+# Odin build artifacts
+*.o
+*.obj
+opm
+opm.exe
+
+# Test output
+test_output/
+
+# OS
+.DS_Store
