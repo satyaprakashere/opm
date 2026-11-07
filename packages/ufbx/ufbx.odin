@@ -4,7 +4,11 @@ import "core:c"
 
 _ :: c
 
-foreign import lib "ufbx.lib"
+when ODIN_OS == .Windows {
+	foreign import lib "ufbx.lib"
+} else {
+	foreign import lib "system:ufbx"
+}
 
 // Main floating point type used everywhere in ufbx, defaults to `double`.
 // If you define `UFBX_REAL_IS_FLOAT` to any value, `ufbx_real` will be defined

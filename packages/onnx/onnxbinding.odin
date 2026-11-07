@@ -2,7 +2,11 @@ package onnx_bindings
 
 import "core:c"
 
-when ODIN_OS == .Linux do foreign import onnx "/thirdparty/onnxruntime/lib/libonnxruntime.so"
+when ODIN_OS == .Windows {
+    foreign import onnx "onnxruntime.lib"
+} else {
+    foreign import onnx "system:onnxruntime"
+}
 
 ORT_API_VERSION::17
 

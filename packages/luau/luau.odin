@@ -7,7 +7,12 @@ when ODIN_OS == .Windows {
 	@(extra_linker_flags = "/NODEFAULTLIB:libcmtd")
 	foreign import LuauCompiler {"./lib/windows/Luau.Compiler.lib", "./lib/windows/Luau.AST.lib", "./lib/windows/Luau.Bytecode.lib", "./lib/windows/Luau.Common.lib"}
 } else {
-	#panic("Unsupported OS(currently). If you want, make a PR with the compiled binaries for your OS.")
+	foreign import LuauCompiler {
+		"system:Luau.Compiler",
+		"system:Luau.AST",
+		"system:Luau.Bytecode",
+		"system:Luau.Common",
+	}
 }
 
 CompileConstant :: rawptr

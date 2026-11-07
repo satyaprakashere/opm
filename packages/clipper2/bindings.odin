@@ -106,22 +106,22 @@ the four vertices that define the two segments that are intersecting.
 CLIPPER2_WASM_LIB :: #config(CLIPPER2_WASM_LIB, "bin/Web/libClipper2.a")
 when ODIN_OS == .Windows {
 	foreign import lib {
-        "bin/Windows/libClipper2.lib",
+        "libClipper2.lib",
         "system:c++",
     }
-} else when ODIN_OS == .Linux {
-	foreign import lib {
-		"bin/Linux/libClipper2.a",
-		"system:c++",
-	}
-} else when ODIN_OS == .Darwin {
-	foreign import lib {
-		"bin/MacOS/libClipper2.a",
-		"system:c++",
-	}
 } else when ODIN_OS == .JS {
 	foreign import lib {
         CLIPPER2_WASM_LIB,
+	}
+} else when ODIN_OS == .Darwin {
+	foreign import lib {
+		"system:Clipper2",
+		"system:c++",
+	}
+} else {
+	foreign import lib {
+		"system:Clipper2",
+		"system:stdc++",
 	}
 }
 

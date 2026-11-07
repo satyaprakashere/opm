@@ -26,14 +26,14 @@ global_allocator_proc :: proc(
     case .Free_All:
         return nil, .Mode_Not_Implemented
 
-    case .Resize:
+    case .Resize, .Resize_Non_Zeroed:
         ptr := realloc_aligned(old_memory, uint(size), uint(alignment))
         return mem.byte_slice(ptr, size), nil
 
     case .Query_Features:
         set := (^mem.Allocator_Mode_Set)(old_memory)
         if set != nil {
-            set^ = {.Alloc, .Alloc_Non_Zeroed, .Free, .Resize, .Query_Features}
+            set^ = {.Alloc, .Alloc_Non_Zeroed, .Free, .Resize, .Resize_Non_Zeroed, .Query_Features}
         }
         return nil, nil
 
@@ -77,14 +77,14 @@ heap_allocator_proc :: proc(
     case .Free_All:
         return nil, .Mode_Not_Implemented
 
-    case .Resize:
+    case .Resize, .Resize_Non_Zeroed:
         ptr := heap_realloc_aligned(heap, old_memory, uint(size), uint(alignment))
         return mem.byte_slice(ptr, size), nil
 
     case .Query_Features:
         set := (^mem.Allocator_Mode_Set)(old_memory)
         if set != nil {
-            set^ = {.Alloc, .Alloc_Non_Zeroed, .Free, .Resize, .Query_Features}
+            set^ = {.Alloc, .Alloc_Non_Zeroed, .Free, .Resize, .Resize_Non_Zeroed, .Query_Features}
         }
         return nil, nil
 

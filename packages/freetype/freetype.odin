@@ -4,7 +4,7 @@ import "core:c"
 
 when ODIN_OS == .Windows {
     foreign import freetype "freetype.lib"
-} else when ODIN_OS == .Linux {
+} else {
     foreign import freetype "system:freetype"
 }
 

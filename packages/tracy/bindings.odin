@@ -6,9 +6,11 @@ import "core:c"
 TRACY_MANUAL_LIFETIME :: #config(TRACY_MANUAL_LIFETIME, false)
 TRACY_FIBERS          :: #config(TRACY_FIBERS, false)
 
-when ODIN_OS == .Darwin  do foreign import tracy "tracy.dylib"
-when ODIN_OS == .Windows do foreign import tracy "tracy.lib"
-when ODIN_OS == .Linux   do foreign import tracy "tracy.so"
+when ODIN_OS == .Windows {
+	foreign import tracy "tracy.lib"
+} else {
+	foreign import tracy "system:tracy"
+}
 
 // NOTE(oskar): Opaque
 __tracy_lockable_context_data        :: struct {}

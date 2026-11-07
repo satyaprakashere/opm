@@ -11,14 +11,14 @@ when ODIN_OS == .Windows && ODIN_ARCH == .amd64 {
     } else {
         @(export) foreign import lib "nuklear_windows_amd64_release.lib"
     }
-}
-
-when ODIN_ARCH == .wasm32 || ODIN_ARCH == .wasm64p32 {
+} else when ODIN_ARCH == .wasm32 || ODIN_ARCH == .wasm64p32 {
     when ODIN_DEBUG {
         @(export) foreign import lib "nuklear_wasm_debug.lib"
     } else {
         @(export) foreign import lib "nuklear_wasm_release.lib"
     }
+} else {
+    foreign import lib "system:nuklear"
 }
 
 @(export, link_name="nuklear_assert_handler")

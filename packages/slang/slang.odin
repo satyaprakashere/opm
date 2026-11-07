@@ -3,15 +3,9 @@ package slang
 import "core:c"
 
 when ODIN_OS == .Windows {
-	foreign import libslang "lib/slang.lib"
-}
-
-when ODIN_OS == .Darwin {
-	foreign import libslang "lib/libslang.dylib"
-}
-
-when ODIN_OS == .Linux {
-	foreign import libslang "lib/libslang.so"
+	foreign import libslang "slang.lib"
+} else {
+	foreign import libslang "system:slang"
 }
 
 // Note(Dragos): This is defined to be "pointer size". So ummmm check later

@@ -1,23 +1,19 @@
 import "core:c/libc"
 
 when ODIN_OS == .Windows {
-	// yyjson.lib is shipped with these bindings, but can be rebuilt manually with ./src/build.bat
 	foreign import lib "lib/yyjson.lib"
-} else when ODIN_OS == .Linux || ODIN_OS == .FreeBSD || ODIN_OS == .OpenBSD || ODIN_OS == .NetBSD {
-	when !#exists("lib/yyjson.a") {
-		#panic("Cannot find compiled yyjson libraries ./lib/yyjson.a. Compile by running `make -C src`")
-	}
-	foreign import lib "lib/yyjson.a"
 } else when ODIN_OS == .Darwin {
-	when !#exists("lib/darwin/yyjson.a") {
-		#panic(
-			"Cannot find compiled yyjson libraries ./lib/darwin/yyjson.a for ODIN_OS.Darwin. Compile by running `make -C src`",
-		)
+	when #exists("lib/darwin/yyjson.a") {
+		foreign import lib "lib/darwin/yyjson.a"
+	} else {
+		foreign import lib "system:yyjson"
 	}
-	foreign import lib "lib/darwin/yyjson.a"
 } else {
-	// Unknown OS. Fallback to searching for a global system installed library (also c.f. LD_LIBRARY_PATH)
-	foreign import lib "system:yyjson"
+	when #exists("lib/yyjson.a") {
+		foreign import lib "lib/yyjson.a"
+	} else {
+		foreign import lib "system:yyjson"
+	}
 }
 
 // Hand-written enum for yyjson_read_code, as it's defined as static const values in C

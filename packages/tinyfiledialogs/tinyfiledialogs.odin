@@ -3,13 +3,10 @@ package tinyfiledialogs
 import "base:builtin"
 import "core:c"
 
-when ODIN_OS == .Darwin {
-	foreign import lib "./macos-arm64/tinyfiledialogs.a"
-} else when ODIN_OS == .Linux {
-	// TODO: this is completely untested.
-	foreign import lib "./linux/tinyfiledialogs.a"
-} else when ODIN_OS == .Windows {
-	foreign import lib {"./windows/tinyfiledialogs.lib", "system:User32.lib", "system:Shell32.lib", "system:Comdlg32.lib", "system:Ole32.lib"}
+when ODIN_OS == .Windows {
+	foreign import lib {"tinyfiledialogs.lib", "system:User32.lib", "system:Shell32.lib", "system:Comdlg32.lib", "system:Ole32.lib"}
+} else {
+	foreign import lib "system:tinyfiledialogs"
 }
 
 

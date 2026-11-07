@@ -106,7 +106,7 @@ foreign zeromq {
 }
 
 setsockopt_string :: proc(s: ^Socket, option: i32, optval: string) -> i32 {
-	return setsockopt(s, option, strings.ptr_from_string(optval), cast(uint)len(optval));
+	return setsockopt(s, option, raw_data(optval), cast(uint)len(optval));
 }
 
 recv_string :: proc(s: ^Socket) -> string {
@@ -118,14 +118,14 @@ recv_string :: proc(s: ^Socket) -> string {
 	mem.copy(&str[0], msg_data(&msg), cast(int)size);
 	msg_close(&msg);
 	str[size] = 0;
-	ret := strings.string_from_ptr(mem.raw_data(str), len(str))
+	ret := strings.string_from_ptr(raw_data(str), len(str))
 	return ret;
 }
 
 send_string :: proc(s: ^Socket, str: string) -> i32 {
 	msg := Message{};
 	msg_init_size(&msg, cast(uint)len(str));
-	mem.copy(msg_data(&msg), strings.ptr_from_string(str), len(str));
+	mem.copy(msg_data(&msg), raw_data(str), len(str));
 	size := msg_send(&msg, s, 0);
 	msg_close(&msg);
 	return size;
@@ -142,7 +142,7 @@ send_empty :: proc(s: ^Socket) -> i32 {
 send_more :: proc(s: ^Socket, str: string) -> i32 {
 	msg := Message{};
 	msg_init_size(&msg, cast(uint)len(str));
-	mem.copy(msg_data(&msg), strings.ptr_from_string(str), len(str));
+	mem.copy(msg_data(&msg), raw_data(str), len(str));
 	size := msg_send(&msg, s, SNDMORE);
 	msg_close(&msg);
 	return size;

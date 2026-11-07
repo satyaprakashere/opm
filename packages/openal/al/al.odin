@@ -2,12 +2,10 @@ package al
 
 when ODIN_OS == .Windows {
     foreign import al "openal32.lib"
-}
-when ODIN_OS == .Darwin {
+} else when ODIN_OS == .Darwin {
     foreign import al "system:OpenAL.framework"
-}
-when ODIN_OS == .Linux {
-    foreign import al "system:libopenal.so"
+} else {
+    foreign import al "system:openal"
 }
 
 import a ".."

@@ -8,9 +8,7 @@ import "core:c"
 when ODIN_OS == .Windows {
 	foreign import LuauVM "../lib/windows/Luau.VM.lib"
 } else {
-	#panic(
-		"Unsupported OS(currently). If you want, make a PR with the compiled binaries for your OS.",
-	)
+	foreign import LuauVM "system:Luau.VM"
 }
 
 Reg :: struct {

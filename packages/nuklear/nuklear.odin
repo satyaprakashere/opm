@@ -221,6 +221,12 @@ package nuklear
 
 import "core:c"
 
+when ODIN_OS == .Windows {
+    foreign import lib "nuklear.lib"
+} else {
+    foreign import lib "system:nuklear"
+}
+
 /*
 * ==============================================================
 *

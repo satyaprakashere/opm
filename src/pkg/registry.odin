@@ -98,7 +98,7 @@ KNOWN_PACKAGES := []Known_Package{
 		name = "flecs",
 		category = "ECS",
 		description = "Fast, lightweight Entity Component System with query engine & reflection in C",
-		git = "https://github.com/raith-hamzah/odin-flecs.git",
+		git = "https://github.com/nowhereware/flecs_odin.git",
 		subpath = "",
 		default_tag = "master",
 	},

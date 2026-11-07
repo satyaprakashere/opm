@@ -5,11 +5,8 @@ import linalg "core:math/linalg"
 when ODIN_OS == .Windows {
 	when ODIN_DEBUG do foreign import assimp "../lib/assimp-vc143-mtd.lib"
 	else do foreign import assimp "../lib/assimp-vc143-mt.lib"
-} else when ODIN_OS == .Linux {
-	// foreign import assimp "../compiled/libassimp.so"
-	foreign import assimp "system:assimp"
 } else {
-	#panic(true)
+	foreign import assimp "system:assimp"
 }
 
 ASSIMP_BUILD_NO_ARMATUREPOPULATE_PROCESS :: #config(ASSIMP_BUILD_NO_ARMATUREPOPULATE_PROCESS, true)

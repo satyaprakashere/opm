@@ -54,12 +54,8 @@ when ODIN_OS == .Windows {
     } else {
         foreign import lib {"mimalloc_windows_x64_release.lib", "system:Advapi32.lib"}
     }
-} else when ODIN_OS == .Darwin {
-    #panic("TODO")
-} else when ODIN_OS == .Linux {
-    #panic("TODO")
 } else {
-    #panic("OS currently not supported.")
+    foreign import lib "system:mimalloc"
 }
 
 @(default_calling_convention = "c", link_prefix = "mi_")
