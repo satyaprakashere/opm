@@ -13,6 +13,9 @@ opm.exe
 *.lib
 *.pdb
 *.wasm
+*.exe
+*.fbx
+*.onnx
 
 # Test output & local project bindings
 test_output/
