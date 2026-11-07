@@ -30,14 +30,14 @@ CXVirtualFileOverlay :: distinct rawptr;
  * \defgroup BUILD_SYSTEM Build system utilities
  * @{
  */
-@(default_calling_convention="c")
+@(default_calling_convention="c", link_prefix="clang_")
 foreign libclang { 
 
 /**
  * Return the timestamp for use with Clang's
  * \c -fbuild-session-timestamp= option.
  */
- clang_getBuildSessionTimestamp :: proc() -> u64 ---;
+getBuildSessionTimestamp :: proc() -> u64 ---;
 
 /**
  * Create a \c CXVirtualFileOverlay object.
@@ -46,14 +46,14 @@ foreign libclang {
  * \param options is reserved, always pass 0.
  */
 
-clang_VirtualFileOverlay_create :: proc(options: c.uint) -> CXVirtualFileOverlay ---; 
+VirtualFileOverlay_create :: proc(options: c.uint) -> CXVirtualFileOverlay ---; 
 
 /**
  * Map an absolute virtual file path to an absolute real one.
  * The virtual path must be canonicalized (not contain "."/"..").
  * \returns 0 for success, non-zero to indicate an error.
  */
-clang_VirtualFileOverlay_addFileMapping :: proc(overlay: CXVirtualFileOverlay,
+VirtualFileOverlay_addFileMapping :: proc(overlay: CXVirtualFileOverlay,
                                         virtualPath: cstring,
                                         realPath: cstring) -> CXErrorCode ---; 
 
@@ -63,7 +63,7 @@ clang_VirtualFileOverlay_addFileMapping :: proc(overlay: CXVirtualFileOverlay,
  * option can be used to override the default.
  * \returns 0 for success, non-zero to indicate an error.
  */
-clang_VirtualFileOverlay_setCaseSensitivity :: proc(overlay: CXVirtualFileOverlay,
+VirtualFileOverlay_setCaseSensitivity :: proc(overlay: CXVirtualFileOverlay,
                                             caseSensitive: c.int) -> CXErrorCode ---;
 
 /**
@@ -75,7 +75,7 @@ clang_VirtualFileOverlay_setCaseSensitivity :: proc(overlay: CXVirtualFileOverla
  * \param out_buffer_size pointer to receive the buffer size.
  * \returns 0 for success, non-zero to indicate an error.
  */
-clang_VirtualFileOverlay_writeToBuffer :: proc(overlay: CXVirtualFileOverlay, 
+VirtualFileOverlay_writeToBuffer :: proc(overlay: CXVirtualFileOverlay, 
 									   options: c.uint,
                                        out_buffer_ptr: ^cstring,
                                        out_buffer_size: ^c.uint) -> CXErrorCode ---;
@@ -86,12 +86,12 @@ clang_VirtualFileOverlay_writeToBuffer :: proc(overlay: CXVirtualFileOverlay,
  *
  * \param buffer memory pointer to free.
  */
-clang_free :: proc(buffer: rawptr) ---;
+free :: proc(buffer: rawptr) ---;
 
 /**
  * Dispose a \c CXVirtualFileOverlay object.
  */
-clang_VirtualFileOverlay_dispose :: proc(overlay: CXVirtualFileOverlay) ---;
+VirtualFileOverlay_dispose :: proc(overlay: CXVirtualFileOverlay) ---;
 
 /**
  * Create a \c CXModuleMapDescriptor object.
@@ -100,20 +100,20 @@ clang_VirtualFileOverlay_dispose :: proc(overlay: CXVirtualFileOverlay) ---;
  * \param options is reserved, always pass 0.
  */
  
-clang_ModuleMapDescriptor_create :: proc (options: c.uint) -> CXModuleMapDescriptor ---;
+ModuleMapDescriptor_create :: proc (options: c.uint) -> CXModuleMapDescriptor ---;
 
 /**
  * Sets the framework module name that the module.map describes.
  * \returns 0 for success, non-zero to indicate an error.
  */
-clang_ModuleMapDescriptor_setFrameworkModuleName :: proc (desc: CXModuleMapDescriptor,
+ModuleMapDescriptor_setFrameworkModuleName :: proc (desc: CXModuleMapDescriptor,
                                                  name: cstring) -> CXErrorCode ---;
 
 /**
  * Sets the umbrella header name that the module.map describes.
  * \returns 0 for success, non-zero to indicate an error.
  */
-clang_ModuleMapDescriptor_setUmbrellaHeader :: proc(desc: CXModuleMapDescriptor, name: cstring) -> CXErrorCode ---;
+ModuleMapDescriptor_setUmbrellaHeader :: proc(desc: CXModuleMapDescriptor, name: cstring) -> CXErrorCode ---;
 
 /**
  * Write out the \c CXModuleMapDescriptor object to a char buffer.
@@ -124,14 +124,14 @@ clang_ModuleMapDescriptor_setUmbrellaHeader :: proc(desc: CXModuleMapDescriptor,
  * \param out_buffer_size pointer to receive the buffer size.
  * \returns 0 for success, non-zero to indicate an error.
  */
-clang_ModuleMapDescriptor_writeToBuffer :: proc(desc: CXModuleMapDescriptor, options: c.uint,
+ModuleMapDescriptor_writeToBuffer :: proc(desc: CXModuleMapDescriptor, options: c.uint,
                                        out_buffer_ptr: ^cstring,
                                        out_buffer_size: ^c.uint) -> CXErrorCode ---;
 
 /**
  * Dispose a \c CXModuleMapDescriptor object.
  */
-clang_ModuleMapDescriptor_dispose :: proc(desc: CXModuleMapDescriptor) ---;
+ModuleMapDescriptor_dispose :: proc(desc: CXModuleMapDescriptor) ---;
 
 
 }

@@ -200,28 +200,28 @@ CXCommentParamPassDirection :: enum c.int {
 };
 
 
-@(default_calling_convention="c")
+@(default_calling_convention="c", link_prefix="clang_")
 foreign libclang {
 /**
  * Given a cursor that represents a documentable entity (e.g.,
  * declaration), return the associated parsed comment as a
  * \c CXComment_FullComment AST node.
  */
-clang_Cursor_getParsedComment :: proc(C: CXCursor) -> CXComment ---; 
+Cursor_getParsedComment :: proc(C: CXCursor) -> CXComment ---; 
 
 /**
  * \param Comment AST node of any kind.
  *
  * \returns the type of the AST node.
  */
-clang_Comment_getKind :: proc(Comment: CXComment) -> CXCommentKind ---;
+Comment_getKind :: proc(Comment: CXComment) -> CXCommentKind ---;
 
 /**
  * \param Comment AST node of any kind.
  *
  * \returns number of children of the AST node.
  */
-clang_Comment_getNumChildren :: proc(Comment: CXComment) -> c.uint ---;
+Comment_getNumChildren :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment AST node of any kind.
@@ -230,7 +230,7 @@ clang_Comment_getNumChildren :: proc(Comment: CXComment) -> c.uint ---;
  *
  * \returns the specified child of the AST node.
  */
-clang_Comment_getChild :: proc(Comment: CXComment, ChildIdx: c.uint) -> CXComment ---;
+Comment_getChild :: proc(Comment: CXComment, ChildIdx: c.uint) -> CXComment ---;
 
 /**
  * A \c CXComment_Paragraph node is considered whitespace if it contains
@@ -241,28 +241,28 @@ clang_Comment_getChild :: proc(Comment: CXComment, ChildIdx: c.uint) -> CXCommen
  *
  * \returns non-zero if \c Comment is whitespace.
  */
-clang_Comment_isWhitespace :: proc(Comment: CXComment) -> c.uint ---;
+Comment_isWhitespace :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \returns non-zero if \c Comment is inline content and has a newline
  * immediately following it in the comment text.  Newlines between paragraphs
  * do not count.
  */
-clang_InlineContentComment_hasTrailingNewlineproc :: proc(Comment: CXComment) -> c.uint ---;
+InlineContentComment_hasTrailingNewline :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_Text AST node.
  *
  * \returns text contained in the AST node.
  */
- clang_TextComment_getText :: proc(Comment: CXComment) -> CXString ---;
+TextComment_getText :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_InlineCommand AST node.
  *
  * \returns name of the inline command.
  */
-clang_InlineCommandComment_getCommandName :: proc(Comment: CXComment) -> CXString ---;
+InlineCommandComment_getCommandName :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_InlineCommand AST node.
@@ -270,14 +270,14 @@ clang_InlineCommandComment_getCommandName :: proc(Comment: CXComment) -> CXStrin
  * \returns the most appropriate rendering mode, chosen on command
  * semantics in Doxygen.
  */
-clang_InlineCommandComment_getRenderKind :: proc(Comment: CXComment) -> CXCommentInlineCommandRenderKind ---;
+InlineCommandComment_getRenderKind :: proc(Comment: CXComment) -> CXCommentInlineCommandRenderKind ---;
 
 /**
  * \param Comment a \c CXComment_InlineCommand AST node.
  *
  * \returns number of command arguments.
  */
-clang_InlineCommandComment_getNumArgs :: proc(Comment: CXComment) -> c.uint ---;
+InlineCommandComment_getNumArgs :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_InlineCommand AST node.
@@ -286,7 +286,7 @@ clang_InlineCommandComment_getNumArgs :: proc(Comment: CXComment) -> c.uint ---;
  *
  * \returns text of the specified argument.
  */
-clang_InlineCommandComment_getArgText :: proc(Comment: CXComment, AttrIdx: c.uint) -> CXString ---;
+InlineCommandComment_getArgText :: proc(Comment: CXComment, AttrIdx: c.uint) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_HTMLStartTag or \c CXComment_HTMLEndTag AST
@@ -294,21 +294,21 @@ clang_InlineCommandComment_getArgText :: proc(Comment: CXComment, AttrIdx: c.uin
  *
  * \returns HTML tag name.
  */
-clang_HTMLTagComment_getTagName :: proc(Comment: CXComment) -> CXString ---;
+HTMLTagComment_getTagName :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_HTMLStartTag AST node.
  *
  * \returns non-zero if tag is self-closing (for example, &lt;br /&gt;).
  */
-clang_HTMLStartTagComment_isSelfClosing :: proc(Comment: CXComment) -> c.uint ---;
+HTMLStartTagComment_isSelfClosing :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_HTMLStartTag AST node.
  *
  * \returns number of attributes (name-value pairs) attached to the start tag.
  */
-clang_HTMLStartTag_getNumAttrs :: proc(Comment: CXComment) -> c.uint ---;
+HTMLStartTag_getNumAttrs :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_HTMLStartTag AST node.
@@ -317,7 +317,7 @@ clang_HTMLStartTag_getNumAttrs :: proc(Comment: CXComment) -> c.uint ---;
  *
  * \returns name of the specified attribute.
  */
-clang_HTMLStartTag_getAttrName :: proc(Comment: CXComment, AttrIdx: c.uint) -> CXString ---;
+HTMLStartTag_getAttrName :: proc(Comment: CXComment, AttrIdx: c.uint) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_HTMLStartTag AST node.
@@ -326,21 +326,21 @@ clang_HTMLStartTag_getAttrName :: proc(Comment: CXComment, AttrIdx: c.uint) -> C
  *
  * \returns value of the specified attribute.
  */
-clang_HTMLStartTag_getAttrValue :: proc(Comment: CXComment, AttrIdx: c.uint) -> CXString ---;
+HTMLStartTag_getAttrValue :: proc(Comment: CXComment, AttrIdx: c.uint) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_BlockCommand AST node.
  *
  * \returns name of the block command.
  */
-clang_BlockCommandComment_getCommandName :: proc(Comment: CXComment) -> CXString ---;
+BlockCommandComment_getCommandName :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_BlockCommand AST node.
  *
  * \returns number of word-like arguments.
  */
-clang_BlockCommandComment_getNumArgs :: proc(Comment: CXComment) -> c.uint ---; 
+BlockCommandComment_getNumArgs :: proc(Comment: CXComment) -> c.uint ---; 
 
 /**
  * \param Comment a \c CXComment_BlockCommand AST node.
@@ -349,7 +349,7 @@ clang_BlockCommandComment_getNumArgs :: proc(Comment: CXComment) -> c.uint ---;
  *
  * \returns text of the specified word-like argument.
  */
-clang_BlockCommandComment_getArgText :: proc(Comment: CXComment, ArgIdx: c.uint) -> CXString ---;
+BlockCommandComment_getArgText :: proc(Comment: CXComment, ArgIdx: c.uint) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_BlockCommand or
@@ -357,14 +357,14 @@ clang_BlockCommandComment_getArgText :: proc(Comment: CXComment, ArgIdx: c.uint)
  *
  * \returns paragraph argument of the block command.
  */
-clang_BlockCommandComment_getParagraph :: proc(Comment: CXComment) -> CXComment ---;
+BlockCommandComment_getParagraph :: proc(Comment: CXComment) -> CXComment ---;
 
 /**
  * \param Comment a \c CXComment_ParamCommand AST node.
  *
  * \returns parameter name.
  */
-clang_ParamCommandComment_getParamName :: proc(Comment: CXComment) -> CXString ---;
+ParamCommandComment_getParamName :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_ParamCommand AST node.
@@ -373,14 +373,14 @@ clang_ParamCommandComment_getParamName :: proc(Comment: CXComment) -> CXString -
  * in the function prototype and \c clang_ParamCommandComment_getParamIndex
  * function will return a meaningful value.
  */
-clang_ParamCommandComment_isParamIndexValid :: proc(Comment: CXComment) -> c.uint ---;
+ParamCommandComment_isParamIndexValid :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_ParamCommand AST node.
  *
  * \returns zero-based parameter index in function prototype.
  */
-clang_ParamCommandComment_getParamIndex :: proc(Comment: CXComment) -> c.uint ---;
+ParamCommandComment_getParamIndex :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_ParamCommand AST node.
@@ -388,21 +388,21 @@ clang_ParamCommandComment_getParamIndex :: proc(Comment: CXComment) -> c.uint --
  * \returns non-zero if parameter passing direction was specified explicitly in
  * the comment.
  */
-clang_ParamCommandComment_isDirectionExplicit :: proc(Comment: CXComment) -> c.uint ---;
+ParamCommandComment_isDirectionExplicit :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_ParamCommand AST node.
  *
  * \returns parameter passing direction.
  */
-clang_ParamCommandComment_getDirection :: proc(Comment: CXComment) -> CXCommentParamPassDirection ---;
+ParamCommandComment_getDirection :: proc(Comment: CXComment) -> CXCommentParamPassDirection ---;
 
 /**
  * \param Comment a \c CXComment_TParamCommand AST node.
  *
  * \returns template parameter name.
  */
-clang_TParamCommandComment_getParamName :: proc(Comment: CXComment) -> CXString ---;
+TParamCommandComment_getParamName :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * \param Comment a \c CXComment_TParamCommand AST node.
@@ -413,7 +413,7 @@ clang_TParamCommandComment_getParamName :: proc(Comment: CXComment) -> CXString 
  * \c clang_TParamCommandComment_getIndex functions will return a meaningful
  * value.
  */
-clang_TParamCommandComment_isParamPositionValid :: proc(Comment: CXComment) -> c.uint ---;
+TParamCommandComment_isParamPositionValid :: proc(Comment: CXComment) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_TParamCommand AST node.
@@ -428,7 +428,7 @@ clang_TParamCommandComment_isParamPositionValid :: proc(Comment: CXComment) -> c
  * for C and TT nesting depth is 0,
  * for T nesting depth is 1.
  */
-clang_TParamCommandComment_getDepth :: proc(Comment: CXComment) -> c.uint ---;
+TParamCommandComment_getDepth :: proc(Comment: CXComment) -> c.uint ---;
  
 /**
  * \param Comment a \c CXComment_TParamCommand AST node.
@@ -448,21 +448,21 @@ clang_TParamCommandComment_getDepth :: proc(Comment: CXComment) -> c.uint ---;
  * at depth 0 T's index is 1 (same as TT's),
  * at depth 1 T's index is 0.
  */
-clang_TParamCommandComment_getIndex :: proc(Comment: CXComment, Depth: c.uint) -> c.uint ---;
+TParamCommandComment_getIndex :: proc(Comment: CXComment, Depth: c.uint) -> c.uint ---;
 
 /**
  * \param Comment a \c CXComment_VerbatimBlockLine AST node.
  *
  * \returns text contained in the AST node.
  */
-clang_VerbatimBlockLineComment_getText :: proc(Comment: CXComment) -> CXString ---; 
+VerbatimBlockLineComment_getText :: proc(Comment: CXComment) -> CXString ---; 
 
 /**
  * \param Comment a \c CXComment_VerbatimLine AST node.
  *
  * \returns text contained in the AST node.
  */
-clang_VerbatimLineComment_getText :: proc(Comment: CXComment) -> CXString ---;
+VerbatimLineComment_getText :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * Convert an HTML tag AST node to string.
@@ -472,7 +472,7 @@ clang_VerbatimLineComment_getText :: proc(Comment: CXComment) -> CXString ---;
  *
  * \returns string containing an HTML tag.
  */
-clang_HTMLTagComment_getAsString :: proc(Comment: CXComment) -> CXString ---;
+HTMLTagComment_getAsString :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * Convert a given full parsed comment to an HTML fragment.
@@ -505,7 +505,7 @@ clang_HTMLTagComment_getAsString :: proc(Comment: CXComment) -> CXString ---;
  *
  * \returns string containing an HTML fragment.
  */
-clang_FullComment_getAsHTML :: proc(Comment: CXComment) -> CXString ---;
+FullComment_getAsHTML :: proc(Comment: CXComment) -> CXString ---;
 
 /**
  * Convert a given full parsed comment to an XML document.
@@ -517,7 +517,7 @@ clang_FullComment_getAsHTML :: proc(Comment: CXComment) -> CXString ---;
  *
  * \returns string containing an XML document.
  */
-clang_FullComment_getAsXML :: proc(Comment: CXComment) -> CXString ---; 
+FullComment_getAsXML :: proc(Comment: CXComment) -> CXString ---; 
 
 /**
  * @}

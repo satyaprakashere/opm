@@ -12,21 +12,21 @@ import "core:c"
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
-@(default_calling_convention="c")
+@(default_calling_convention="c", link_prefix="clang_")
 foreign libclang {
 
 /**
  * Installs error handler that prints error message to stderr and calls abort().
  * Replaces currently installed error handler (if any).
  */
-clang_install_aborting_llvm_fatal_error_handler :: proc() ---;
+install_aborting_llvm_fatal_error_handler :: proc() ---;
 
 /**
  * Removes currently installed error handler (if any).
  * If no error handler is intalled, the default strategy is to print error
  * message to stderr and call exit(1).
  */
-clang_uninstall_llvm_fatal_error_handler :: proc() ---;
+uninstall_llvm_fatal_error_handler :: proc() ---;
 
 }
 
