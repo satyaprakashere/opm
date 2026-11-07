@@ -66,6 +66,9 @@ main :: proc() {
 	case "install":
 		if !pkg.install_all() do os.exit(1)
 
+	case "update":
+		if !pkg.update_packages(rest) do os.exit(1)
+
 	case "remove":
 		if len(rest) == 0 {
 			fmt.eprintln("Usage: opm remove <name>")
@@ -110,7 +113,7 @@ cmd_init :: proc(name: string) {
 
 	fmt.printfln("Initialized opm project '%s' → %s", name, manifest_path)
 	fmt.println("Next steps:")
-	fmt.println("  opm add raylib           # install a known binding")
+	fmt.println("  opm add clay             # install a community binding")
 	fmt.println("  opm gen include/lib.h    # generate bindings from a C header")
 }
 
@@ -202,9 +205,11 @@ cmd_gen :: proc(args: []string) -> bool {
 
 cmd_search :: proc(query: string) {
 	if query == "" {
-		fmt.println("Known Odin binding packages in OPM registry:\n")
+		fmt.println("Curated Odin binding packages in OPM registry:\n")
+		fmt.printfln("  %-18s  %-18s  %s", "Package", "Category", "Description")
+		fmt.printfln("  %-18s  %-18s  %s", "-------", "--------", "-----------")
 		for p in pkg.KNOWN_PACKAGES {
-			fmt.printfln("  %-12s  %s", p.name, p.description)
+			fmt.printfln("  %-18s  %-18s  %s", p.name, fmt.tprintf("[%s]", p.category), p.description)
 		}
 	} else {
 		results := pkg.search_known_packages(query)
@@ -212,8 +217,10 @@ cmd_search :: proc(query: string) {
 			fmt.printfln("No packages found matching '%s'.", query)
 		} else {
 			fmt.printfln("Packages matching '%s':\n", query)
+			fmt.printfln("  %-18s  %-18s  %s", "Package", "Category", "Description")
+			fmt.printfln("  %-18s  %-18s  %s", "-------", "--------", "-----------")
 			for p in results {
-				fmt.printfln("  %-12s  %s", p.name, p.description)
+				fmt.printfln("  %-18s  %-18s  %s", p.name, fmt.tprintf("[%s]", p.category), p.description)
 			}
 		}
 	}

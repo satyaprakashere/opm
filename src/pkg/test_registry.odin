@@ -1,0 +1,45 @@
+package pkg
+
+import "core:strings"
+import "core:testing"
+
+@(test)
+test_registry_lookup :: proc(t: ^testing.T) {
+	// Look up valid package
+	pkg_clay, found_clay := lookup_known_package("clay")
+	testing.expect(t, found_clay, "Failed to find clay package")
+	testing.expect_value(t, pkg_clay.name, "clay")
+	testing.expect_value(t, pkg_clay.category, "UI / Layout")
+	testing.expect(t, strings.contains(pkg_clay.git, "nicbarker/clay"), "Invalid clay git url")
+
+	// Look up non-existent package
+	_, found_fake := lookup_known_package("nonexistent_package_xyz")
+	testing.expect(t, !found_fake, "Expected nonexistent_package_xyz to not be found")
+}
+
+@(test)
+test_registry_search :: proc(t: ^testing.T) {
+	// Search by category
+	db_results := search_known_packages("database")
+	testing.expect(t, len(db_results) >= 4, "Expected at least 4 database packages")
+
+	// Search by name
+	flecs_results := search_known_packages("flecs")
+	testing.expect(t, len(flecs_results) == 1, "Expected 1 flecs match")
+	testing.expect_value(t, flecs_results[0].name, "flecs")
+
+	// Search by Rust keyword
+	rust_results := search_known_packages("rust")
+	testing.expect(t, len(rust_results) >= 1, "Expected at least 1 Rust match (rure)")
+}
+
+@(test)
+test_registry_no_vendor_collisions :: proc(t: ^testing.T) {
+	// Ensure common standard vendor packages are not duplicated in community registry
+	vendor_pkgs := []string{"raylib", "sdl2", "sdl3", "glfw", "vulkan", "miniaudio", "box2d", "stb", "curl", "enet"}
+	for v in vendor_pkgs {
+		_, found := lookup_known_package(v)
+		testing.expectf(t, !found, "Package '%s' is an Odin vendor package and should not be in OPM registry", v)
+	}
+}
+

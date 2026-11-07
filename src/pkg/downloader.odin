@@ -30,21 +30,61 @@ exec_cmd :: proc(args: []string, working_dir := "", allocator := context.allocat
 	}
 }
 
+find_bundled_package_dir :: proc(name: string) -> (string, bool) {
+	// 1. Environment variable override
+	env_dir := os.get_env("OPM_PACKAGES_DIR", context.temp_allocator)
+	if env_dir != "" {
+		p, _ := filepath.join({env_dir, name}, context.temp_allocator)
+		if os.is_dir(p) do return p, true
+	}
+
+	// 2. Local workspace packages/<name>
+	local_p, _ := filepath.join({"packages", name}, context.temp_allocator)
+	if os.is_dir(local_p) do return local_p, true
+
+	// 3. Beside opm executable (<exe_dir>/packages/<name> or <exe_dir>/../packages/<name>)
+	abs_exe, _ := filepath.abs(os.args[0], context.temp_allocator)
+	exe_dir := filepath.dir(abs_exe)
+	cand1, _ := filepath.join({exe_dir, "packages", name}, context.temp_allocator)
+	if os.is_dir(cand1) do return cand1, true
+	cand2, _ := filepath.join({exe_dir, "..", "packages", name}, context.temp_allocator)
+	if os.is_dir(cand2) do return cand2, true
+
+	return "", false
+}
+
 // Download or vendor a package into target_dir
 fetch_binding :: proc(
 	name: string,
 	dep: config.Dependency,
 	target_dir: string,
 ) -> (commit_sha: string, success: bool) {
+	// Check for bundled bindings for packages without official Odin repos
+	if known, found := lookup_known_package(name); found {
+		if !known.is_official && (dep.git == "" || dep.git == known.git) {
+			if bundled_dir, has_bundled := find_bundled_package_dir(name); has_bundled {
+				fmt.printfln("Installing %s from bundled packages (%s)...", name, bundled_dir)
+				os.make_directory_all(target_dir)
+				if !copy_dir_contents(bundled_dir, target_dir) {
+					fmt.eprintfln("Failed to copy bundled files for %s to %s", name, target_dir)
+					return "", false
+				}
+				return strings.clone("bundled-v1.0.0"), true
+			}
+		}
+	}
+
 	// 1. Determine git repository URL and branch/tag
 	git_url := dep.git
 	tag_or_branch := dep.tag != "" ? dep.tag : dep.branch
 	subpath := dep.path
+	is_official := false
 
 	if git_url == "" {
 		// Check known packages registry
 		if known, found := lookup_known_package(name); found {
 			git_url = known.git
+			is_official = known.is_official
 			if tag_or_branch == "" do tag_or_branch = known.default_tag
 			if subpath == "" do subpath = known.subpath
 		} else {
@@ -66,7 +106,11 @@ fetch_binding :: proc(
 	}
 	append(&clone_cmd, git_url, cache_root)
 
-	fmt.printfln("Fetching %s from %s...", name, git_url)
+	if is_official {
+		fmt.printfln("Fetching %s from official upstream (%s)...", name, git_url)
+	} else {
+		fmt.printfln("Fetching %s from %s...", name, git_url)
+	}
 	res := exec_cmd(clone_cmd[:])
 	delete(res.stdout)
 	if !res.success {

@@ -23,8 +23,8 @@ It focuses exclusively on **Odin bindings** for C, C++, and Rust libraries (with
 # 1. Initialize a project
 opm init my_game
 
-# 2. Install a known binding (downloads from Git)
-opm add raylib
+# 2. Install a known community binding (downloads from Git)
+opm add clay
 
 # 3. Generate bindings from a local C header
 opm gen include/mylib.h --lib mylib
@@ -156,14 +156,42 @@ tag = "v0.1.0"
 
 ## Known Registry Packages
 
-| Name | Description |
-|------|-------------|
-| `raylib` | Raylib 5.0 graphics library bindings |
-| `sdl2` | SDL2 bindings |
-| `sdl3` | SDL3 bindings |
-| `sqlite3` | SQLite3 bindings |
-| `imgui` | Dear ImGui (via cimgui C ABI) |
-| `sokol` | Sokol cross-platform C libraries |
+OPM curates high-quality community Odin bindings for popular C, C++, and Rust (C-ABI) libraries that are **not** part of Odin's built-in `vendor:` library collection (standard libraries such as `raylib`, `sdl2`, `sdl3`, `glfw`, `vulkan`, `miniaudio`, `box2d`, `stb`, `curl`, and `enet` are already bundled directly with the Odin compiler).
+
+| Package | Category | Description | Source Repository |
+|---------|----------|-------------|-------------------|
+| `clay` | UI / Layout | Declarative 2D UI layout in C (Official Odin bindings) | `nicbarker/clay` |
+| `imgui` | GUI | Dear ImGui bloat-free immediate-mode GUI (C-ABI) | `ThisDevDane/odin-imgui` |
+| `sokol` | Graphics / App | Sokol cross-platform modular libraries (gfx, app, audio, time) | `floooh/sokol-odin` |
+| `nuklear` | GUI | Single-header ANSI C immediate-mode cross-platform GUI | `cr1sth0fer/odin-nuklear` |
+| `webui` | GUI / Web | Use any modern web browser as GUI with native Odin backend | `webui-dev/odin-webui` |
+| `sqlite3` | Database | SQLite3 embeddable database with idiomatic Odin wrappers | `saenai255/odin-sqlite3` |
+| `duckdb` | Database | Fast in-process analytical columnar SQL database | `lionel626/duckdb-odin` |
+| `postgresql` | Database | PostgreSQL libpq C client library bindings | `laytan/odin-postgresql` |
+| `mysql` | Database | MySQL / MariaDB C client library bindings | `laytan/odin-mysql` |
+| `flecs` | ECS | High performance Entity Component System with query engine | `raith-hamzah/odin-flecs` |
+| `jolt` | Physics | Jolt Physics multi-core 3D physics engine (via JoltC C-ABI) | `gitlab.com/raygarner13/jolt` |
+| `clipper2` | Geometry | Polygon clipping, offsetting, boolean ops, & triangulation | `Anaxarchus/odin_clipper2` |
+| `tracy` | Profiling | Tracy real-time nanosecond-resolution frame profiler | `oskarnp/odin-tracy` |
+| `renderdoc` | Graphics | In-application API for triggering RenderDoc frame captures | `2nafish117/odin-renderdoc` |
+| `tree-sitter` | Parsing | Incremental parsing library and syntax tree generator | `laytan/odin-tree-sitter` |
+| `libclang` | Tooling | Clang C API for AST inspection, tokenization, & diagnostics | `Platin21/odin-clang` |
+| `fmod` | Audio | FMOD Core & Studio adaptive sound effects and music engine | `jakubtomsu/odin-fmod` |
+| `openal` | Audio | OpenAL 3D spatialized audio playback API | `elvodqa/odin-al` |
+| `assimp` | 3D Assets | Open Asset Import Library loading 40+ 3D model formats | `CoolDove/odin-assimp` |
+| `ufbx` | 3D Assets | Fast single-header FBX 3D mesh and animation loader | `xandaron/odin-ufbx` |
+| `slang` | Shaders | Slang shading language compiler and reflection API | `DragosPopse/odin-slang` |
+| `yyjson` | Serialization | Ultra-fast C JSON parser and serializer with SIMD | `enerqi/odin-yyjson` |
+| `rure` | Regex (Rust) | Rust regular expression engine exposing C-ABI (`regex-capi`) | `enerqi/odin-rure` |
+| `freetype` | Typography | FreeType font rasterization, glyph layout, & font rendering | `englerj/odin-freetype` |
+| `tinyfiledialogs` | UI / Dialogs | Native OS file open/save dialogs and popups | `duffn/odin-tinyfiledialogs` |
+| `mimalloc` | Memory | Microsoft mimalloc high-performance general-purpose allocator | `jakubtomsu/odin-mimalloc` |
+| `zeromq` | Networking | ZeroMQ high-performance asynchronous messaging library | `zpl-zak/odin-zeromq` |
+| `wsserver` | Networking | Fast RFC-6455 compliant C WebSocket server library | `saenai255/odin-wsserver` |
+| `luau` | Scripting | Luau embeddable fast scripting language with gradual typing | `MineBill/odin-luau` |
+| `steamworks` | Gamedev | Valve Steamworks API for matchmaking, achievements, & saves | `jakubtomsu/odin-steamworks` |
+| `onnx` | Machine Learning | ONNX Runtime cross-platform neural network inference engine | `yevhen-k/onnx-odin-bindings` |
+| `ffmpeg` | Multimedia | FFmpeg libraries (avcodec, avformat, avfilter, swscale) | `numbers-zz/odin-ffmpeg-bindings` |
 
 ---
 

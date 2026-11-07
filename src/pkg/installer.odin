@@ -163,3 +163,79 @@ remove_package :: proc(pkg_name: string, manifest_path := "opm.toml", lock_path 
 	fmt.printfln("Removed '%s' from %s and %s.", pkg_name, manifest_path, target_dir)
 	return true
 }
+
+update_packages :: proc(pkg_names: []string = {}, manifest_path := "opm.toml", lock_path := "opm.lock") -> bool {
+	m, m_ok := config.load_manifest(manifest_path)
+	if !m_ok {
+		fmt.eprintfln("Error: Could not read '%s'. Run 'opm init' first.", manifest_path)
+		return false
+	}
+	defer config.destroy_manifest(&m)
+
+	lf, _ := config.load_lockfile(lock_path)
+	defer config.destroy_lockfile(&lf)
+
+	bindings_dir := m.collections_dir != "" ? m.collections_dir : "./bindings"
+	os.make_directory_all(bindings_dir)
+
+	fmt.printfln("Updating dependencies for %s (in %s)...", m.name, bindings_dir)
+
+	updated_any := false
+	for name, dep in m.dependencies {
+		// If specific packages were requested, skip others
+		if len(pkg_names) > 0 {
+			found := false
+			for req in pkg_names {
+				if req == name {
+					found = true
+					break
+				}
+			}
+			if !found do continue
+		}
+
+		target_dir, _ := filepath.join({bindings_dir, name}, context.temp_allocator)
+
+		prev_commit := ""
+		if locked, is_locked := lf.packages[name]; is_locked {
+			prev_commit = locked.commit
+		}
+
+		fmt.printfln("  -> Updating binding: %s", name)
+		if os.is_dir(target_dir) {
+			os.remove_all(target_dir)
+		}
+
+		sha, ok := fetch_binding(name, dep, target_dir)
+		if !ok {
+			fmt.eprintfln("Failed to update binding: %s", name)
+			return false
+		}
+
+		if prev_commit != "" && prev_commit == sha {
+			fmt.printfln("     Already at latest commit (%s).", sha[:min(8, len(sha))])
+		} else if prev_commit != "" {
+			fmt.printfln("     Updated commit: %s -> %s", prev_commit[:min(8, len(prev_commit))], sha[:min(8, len(sha))])
+		} else {
+			fmt.printfln("     Installed at commit: %s", sha[:min(8, len(sha))])
+		}
+
+		source_str := dep.git != "" ? dep.git : name
+		tag_str := dep.tag != "" ? dep.tag : dep.branch
+		lf.packages[strings.clone(name)] = config.Locked_Package{
+			name = strings.clone(name),
+			source = strings.clone(source_str),
+			commit = sha,
+			tag = strings.clone(tag_str),
+		}
+		updated_any = true
+	}
+
+	if updated_any {
+		config.save_lockfile(lock_path, &lf)
+		fmt.printfln("Updated %s successfully.", lock_path)
+	}
+
+	fmt.println("All requested bindings updated successfully.")
+	return true
+}
