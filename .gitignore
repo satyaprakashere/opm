@@ -4,8 +4,21 @@
 opm
 opm.exe
 
-# Test output
-test_output/
+# Native compiled library binaries
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.lib
+*.pdb
+*.wasm
 
-# OS
+# Test output & local project bindings
+test_output/
+bindings/
+*.sqlite
+*.db
+
+# OS metadata
 .DS_Store
