@@ -137,6 +137,14 @@ KNOWN_PACKAGES := []Known_Package{
 		default_tag = "main",
 	},
 	{
+		name = "shokado",
+		category = "Graphics / Compiler",
+		description = "Shokado zero-dependency C GPU compiler infrastructure (IR, optimizer, SPIR-V/AIR/DXIL/GLSL codegen, VM)",
+		git = "https://github.com/shokado/shokado.git",
+		subpath = "",
+		default_tag = "main",
+	},
+	{
 		name = "tree-sitter",
 		category = "Parsing",
 		description = "Tree-sitter incremental parsing library and AST analysis engine",
