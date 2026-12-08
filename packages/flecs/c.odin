@@ -15,7 +15,7 @@ _GetTypeName :: proc($T: typeid) -> string
 
     #partial switch info in ti.variant
     {
-        case runtime.Type_Info_Named:
+        case ^runtime.Type_Info_Named:
             type_name = info.name
         case:
             fmt.panicf("Error: Tags can only be structs! Received: ", info)
