@@ -270,6 +270,14 @@ KNOWN_PACKAGES := []Known_Package{
 		subpath = "steamworks",
 		default_tag = "main",
 	},
+	{
+		name = "wasix",
+		category = "WebAssembly / WASIX",
+		description = "WASIX (wasix_32v1) POSIX sockets, system calls, and HTTP server/router bindings for Odin (odin-wasix)",
+		git = "https://github.com/satyaprakashere/odin-wasix.git",
+		subpath = "pkg/wasix",
+		default_tag = "master",
+	},
 
 	// Machine Learning & Multimedia
 	{
@@ -294,6 +302,14 @@ lookup_known_package :: proc(name: string) -> (Known_Package, bool) {
 	for pkg in KNOWN_PACKAGES {
 		if pkg.name == name {
 			return pkg, true
+		}
+	}
+	if strings.has_prefix(name, "odin-") {
+		trimmed := strings.trim_prefix(name, "odin-")
+		for pkg in KNOWN_PACKAGES {
+			if pkg.name == trimmed {
+				return pkg, true
+			}
 		}
 	}
 	return Known_Package{}, false

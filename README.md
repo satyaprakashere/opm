@@ -190,6 +190,7 @@ OPM curates high-quality community Odin bindings for popular C, C++, and Rust (C
 | `wsserver` | Networking | Fast RFC-6455 compliant C WebSocket server library | `saenai255/odin-wsserver` |
 | `luau` | Scripting | Luau embeddable fast scripting language with gradual typing | `MineBill/odin-luau` |
 | `steamworks` | Gamedev | Valve Steamworks API for matchmaking, achievements, & saves | `jakubtomsu/odin-steamworks` |
+| `wasix` | WebAssembly / WASIX | WASIX (`wasix_32v1`) POSIX sockets, syscalls, & HTTP server/router | `satyaprakashere/odin-wasix` |
 | `onnx` | Machine Learning | ONNX Runtime cross-platform neural network inference engine | `yevhen-k/onnx-odin-bindings` |
 | `ffmpeg` | Multimedia | FFmpeg libraries (avcodec, avformat, avfilter, swscale) | `numbers-zz/odin-ffmpeg-bindings` |
 

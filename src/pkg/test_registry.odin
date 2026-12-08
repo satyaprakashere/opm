@@ -12,6 +12,16 @@ test_registry_lookup :: proc(t: ^testing.T) {
 	testing.expect_value(t, pkg_clay.category, "UI / Layout")
 	testing.expect(t, strings.contains(pkg_clay.git, "nicbarker/clay"), "Invalid clay git url")
 
+	// Look up wasix package directly and via odin-wasix alias
+	pkg_wasix, found_wasix := lookup_known_package("wasix")
+	testing.expect(t, found_wasix, "Failed to find wasix package")
+	testing.expect_value(t, pkg_wasix.name, "wasix")
+	testing.expect_value(t, pkg_wasix.subpath, "pkg/wasix")
+
+	pkg_odin_wasix, found_odin_wasix := lookup_known_package("odin-wasix")
+	testing.expect(t, found_odin_wasix, "Failed to find odin-wasix alias")
+	testing.expect_value(t, pkg_odin_wasix.name, "wasix")
+
 	// Look up non-existent package
 	_, found_fake := lookup_known_package("nonexistent_package_xyz")
 	testing.expect(t, !found_fake, "Expected nonexistent_package_xyz to not be found")
