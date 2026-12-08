@@ -20,6 +20,8 @@ Commands:
   install                 Install all packages listed in opm.toml
   update                  Update packages to their latest versions
   remove <name>           Remove a binding package
+  list [options]          List installed, bundled, or registry packages
+  check [opts] [pkg...]   Check packages/bindings for Odin compiler warnings or errors
   gen <header.h> [opts]   Generate Odin bindings from a C/C++ header
     --pkg <name>          Package name (default: derived from header filename)
     --lib <name>          Library link name (default: same as pkg)
@@ -83,6 +85,12 @@ main :: proc() {
 		query := ""
 		if len(rest) > 0 do query = rest[0]
 		cmd_search(query)
+
+	case "list", "ls":
+		if !cli.list_packages(rest) do os.exit(1)
+
+	case "check":
+		if !cli.check_packages(rest) do os.exit(1)
 
 	case "doctor":
 		cli.doctor()

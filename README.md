@@ -77,6 +77,36 @@ Install all dependencies listed in `opm.toml`. Respects `opm.lock` for reproduci
 ### `opm remove <name>`
 Remove a package from `opm.toml` and delete its bindings from disk.
 
+### `opm list [options]`
+List installed project packages, locally bundled packages, or the curated registry.
+
+```sh
+opm list               # list project dependencies (or ./bindings / packages/)
+opm list --bundled     # list locally bundled packages in packages/
+opm list --registry    # list all curated packages in the OPM registry
+opm list --dir ./path  # list packages in a specific directory
+```
+
+### `opm check [options] [package...]`
+Run `odin check` across packages or installed bindings to surface compiler warnings and errors (for example, after an Odin compiler update).
+
+```sh
+opm check                     # check installed ./bindings or packages/
+opm check --bundled           # check all vendored packages in packages/
+opm check --bindings          # check project ./bindings
+opm check --strict            # fail if any warnings are emitted
+opm check --verbose flecs     # show full diagnostics for a specific package
+```
+
+| Flag | Description |
+|------|-------------|
+| `--dir <path>` | Check packages in a specific directory |
+| `--bundled`, `--packages` | Check locally bundled packages in `packages/` |
+| `--bindings` | Check installed project bindings (`./bindings`) |
+| `--target <target>` | Pass `-target:<target>` to `odin check` (auto-detects `wasm32` build tags) |
+| `--strict`, `--warnings-as-errors` | Exit non-zero if any warnings are found |
+| `--verbose`, `-v` | Show full compiler diagnostic output |
+
 ### `opm gen <header.h> [options]`
 Generate Odin bindings from a C/C++ header using Clang's AST.
 
@@ -202,7 +232,9 @@ OPM curates high-quality community Odin bindings for popular C, C++, and Rust (C
 src/
   main.odin        — CLI entry point
   cli/
+    check.odin     — Package/binding compiler check tool (`opm check`)
     doctor.odin    — Environment checker
+    list.odin      — Package listing (`opm list`)
   config/
     manifest.odin  — opm.toml and opm.lock TOML serialization
     options.odin   — Global CLI options
