@@ -85,6 +85,25 @@ Destructor_Behavior :: enum (int) {
 	Transient = -1,
 }
 
+Column_Type :: enum (c.int) {
+	Integer = 1,
+	Float   = 2,
+	Text    = 3,
+	Blob    = 4,
+	Null    = 5,
+}
+
+OPEN_READONLY     :: 0x00000001
+OPEN_READWRITE    :: 0x00000002
+OPEN_CREATE       :: 0x00000004
+OPEN_URI          :: 0x00000040
+OPEN_MEMORY       :: 0x00000080
+OPEN_NOMUTEX      :: 0x00008000
+OPEN_FULLMUTEX    :: 0x00010000
+OPEN_SHAREDCACHE  :: 0x00020000
+OPEN_PRIVATECACHE :: 0x00040000
+OPEN_NOFOLLOW     :: 0x01000000
+
 Destructor :: struct #raw_union {
 	callback:  proc(it: rawptr),
 	behaviour: Destructor_Behavior,
@@ -209,11 +228,14 @@ foreign sqlite {
 	prepare :: proc "c" (db: ^Connection, sql: cstring, n_bytes: c.int, statement: ^^Statement, tail: ^^cstring) -> Result_Code ---
 	prepare_v2 :: proc "c" (db: ^Connection, sql: cstring, n_bytes: c.int, statement: ^^Statement, tail: ^^cstring) -> Result_Code ---
 	step :: proc "c" (statement: ^Statement) -> Result_Code ---
+	reset :: proc "c" (statement: ^Statement) -> Result_Code ---
+	clear_bindings :: proc "c" (statement: ^Statement) -> Result_Code ---
 	finalize :: proc "c" (statememt: ^Statement) -> Result_Code ---
 	exec :: proc "c" (db: ^Connection, sql: cstring, cb: proc "c" (ctx: rawptr, argc: c.int, argv: [^]cstring, col_names: [^]cstring) -> c.int, ctx: rawptr, err: ^cstring) -> Result_Code ---
 	changes :: proc "c" (db: ^Connection) -> c.int ---
 	changes64 :: proc "c" (db: ^Connection) -> c.int64_t ---
 	errmsg :: proc "c" (db: ^Connection) -> cstring ---
+	errstr :: proc "c" (code: Result_Code) -> cstring ---
 	extended_result_codes :: proc "c" (db: ^Connection, onoff: c.int) -> c.int ---
 	extended_errcode :: proc "c" (db: ^Connection) -> Result_Code ---
 	auto_extension :: proc "c" (x_entry_point: proc "c" ()) -> Result_Code ---
@@ -269,7 +291,7 @@ foreign sqlite {
 	column_int64 :: proc "c" (statement: ^Statement, col_idx: c.int) -> c.int64_t ---
 	column_bytes :: proc "c" (statement: ^Statement, col_idx: c.int) -> c.int ---
 	column_bytes16 :: proc "c" (statement: ^Statement, col_idx: c.int) -> c.int ---
-	column_type :: proc "c" (statement: ^Statement, col_idx: c.int) -> c.int ---
+	column_type :: proc "c" (statement: ^Statement, col_idx: c.int) -> Column_Type ---
 	column_count :: proc "c" (statement: ^Statement) -> c.int ---
 	column_name :: proc "c" (statement: ^Statement, col_idx: c.int) -> cstring ---
 	commit_hook :: proc "c" (db: ^Connection, cb: proc "c" (ctx: rawptr) -> Result_Code, ctx: rawptr) -> rawptr ---
