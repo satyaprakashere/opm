@@ -58,6 +58,15 @@ KNOWN_PACKAGES := []Known_Package{
 		default_tag = "main",
 		is_official = true,
 	},
+	{
+		name = "slint",
+		category = "GUI",
+		description = "Slint declarative GPU-accelerated GUI toolkit bindings (C-ABI bridge + AOT codegen)",
+		git = "https://github.com/satyaprakashere/slint-odin.git",
+		subpath = "",
+		default_tag = "main",
+		is_official = true,
+	},
 
 	// Databases & Storage
 	{

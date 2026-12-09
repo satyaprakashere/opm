@@ -1,0 +1,9 @@
+bridge/target/
+codegen/target/
+lib/*.a
+lib/*.dylib
+lib/*.so
+lib/*.lib
+lib/*.dll
+Cargo.lock
+*.bin

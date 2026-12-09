@@ -1,0 +1,42 @@
+import { VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+export component PanchangaWindow inherits Window {
+    title: "पञ्चाङ्गम् — Sovereign Slint + Odin";
+    preferred-width: 520px;
+    preferred-height: 320px;
+    background: #14110f;
+
+    in-out property <string> samvatsara: "विश्वावसु संवत्सरः";
+    in-out property <string> masa: "मार्गशीर्षः";
+    in-out property <string> paksha: "शुक्लपक्षः";
+    in-out property <string> tithi: "दशमी";
+    in-out property <string> nakshatra: "रेवती";
+
+    VerticalBox {
+        padding: 24px;
+        spacing: 12px;
+
+        Text {
+            text: "पञ्चाङ्गम्";
+            color: #f4a261;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        HorizontalBox {
+            Text { text: "संवत्सरः:"; color: #a89f91; font-size: 16px; }
+            Text { text: root.samvatsara; color: #f5efe6; font-size: 16px; }
+        }
+        HorizontalBox {
+            Text { text: "मासः / पक्षः:"; color: #a89f91; font-size: 16px; }
+            Text { text: root.masa + " · " + root.paksha; color: #f5efe6; font-size: 16px; }
+        }
+        HorizontalBox {
+            Text { text: "तिथिः:"; color: #a89f91; font-size: 16px; }
+            Text { text: root.tithi; color: #e9c46a; font-size: 18px; }
+        }
+        HorizontalBox {
+            Text { text: "नक्षत्रम्:"; color: #a89f91; font-size: 16px; }
+            Text { text: root.nakshatra; color: #f5efe6; font-size: 16px; }
+        }
+    }
+}

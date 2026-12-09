@@ -1,0 +1,9 @@
+[package]
+name = "slint-odin-codegen"
+version = "0.1.0"
+edition = "2021"
+description = "Ahead-of-time .slint to strongly-typed Odin wrapper code generator"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+slint-interpreter = "1.19"

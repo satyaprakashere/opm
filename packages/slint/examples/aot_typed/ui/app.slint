@@ -1,0 +1,28 @@
+import { Button, VerticalBox, ListView } from "std-widgets.slint";
+
+export component AotAppWindow inherits Window {
+    title: "Slint + Odin AOT Typed Example";
+    preferred-width: 480px;
+    preferred-height: 360px;
+
+    in-out property <string> header_title: "Odin + Slint AOT";
+    in-out property <[string]> items_model: [];
+    callback add_item();
+
+    VerticalBox {
+        Text {
+            text: root.header_title;
+            font-size: 20px;
+        }
+        Button {
+            text: "Add Item";
+            clicked => { root.add_item(); }
+        }
+        ListView {
+            for item_text in root.items_model: Text {
+                text: item_text;
+                font-size: 15px;
+            }
+        }
+    }
+}

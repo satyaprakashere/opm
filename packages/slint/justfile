@@ -1,0 +1,25 @@
+set shell := ["zsh", "-cu"]
+
+default:
+    @just --list
+
+build-bridge:
+    cargo build --release --manifest-path bridge/Cargo.toml
+    mkdir -p lib include
+    cp bridge/target/release/libslint_odin_bridge.a lib/libslint_odin_bridge.a
+    cbindgen --crate slint-odin-bridge --config bridge/cbindgen.toml --output include/slint_odin_bridge.h bridge
+
+test-bridge:
+    cargo test --manifest-path bridge/Cargo.toml
+
+build-codegen:
+    cargo build --release --manifest-path codegen/Cargo.toml
+
+check-odin:
+    odin check .
+    odin test .
+
+check-examples:
+    odin check examples/counter
+    odin check examples/aot_typed
+    odin check examples/panchanga_viewer

@@ -1,0 +1,14 @@
+[package]
+name = "slint-odin-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "C-ABI bridge exposing Slint (slint-interpreter) for Odin language bindings"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "slint_odin_bridge"
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+slint = { version = "1.19", default-features = false, features = ["compat-1-18"] }
+slint-interpreter = "1.19"
