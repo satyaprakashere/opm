@@ -1,7 +1,9 @@
 package pkg
 
+import "core:os"
 import "core:strings"
 import "core:testing"
+import "../config"
 
 @(test)
 test_registry_lookup :: proc(t: ^testing.T) {
@@ -51,5 +53,28 @@ test_registry_no_vendor_collisions :: proc(t: ^testing.T) {
 		_, found := lookup_known_package(v)
 		testing.expectf(t, !found, "Package '%s' is an Odin vendor package and should not be in OPM registry", v)
 	}
+}
+
+@(test)
+test_local_path_override :: proc(t: ^testing.T) {
+	source_dir := "/tmp/opm_test_local_src"
+	target_dir := "/tmp/opm_test_local_dst"
+	os.remove_all(source_dir)
+	os.remove_all(target_dir)
+	os.make_directory_all(source_dir)
+	defer os.remove_all(source_dir)
+	defer os.remove_all(target_dir)
+
+	sample_file := "/tmp/opm_test_local_src/hello.odin"
+	sample_data := "package hello\n"
+	write_err := os.write_entire_file(sample_file, transmute([]u8)sample_data)
+	testing.expect(t, write_err == nil, "Failed to write sample source file")
+
+	dep := config.Dependency{path = source_dir}
+	sha, ok := fetch_binding("hello", dep, target_dir)
+	defer delete(sha)
+	testing.expect(t, ok, "Expected fetch_binding to succeed for local path override")
+	testing.expect_value(t, sha, "local-path")
+	testing.expect(t, os.is_file("/tmp/opm_test_local_dst/hello.odin"), "Expected copied file in target_dir")
 }
 

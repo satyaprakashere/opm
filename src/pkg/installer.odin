@@ -42,7 +42,7 @@ install_all :: proc(manifest_path := "opm.toml", lock_path := "opm.lock") -> boo
 		}
 
 		// Update lockfile
-		source_str := dep.git != "" ? dep.git : name
+		source_str := dep.git != "" ? dep.git : (dep.path != "" ? dep.path : name)
 		tag_str := dep.tag != "" ? dep.tag : dep.branch
 		lf.packages[strings.clone(name)] = config.Locked_Package{
 			name = strings.clone(name),

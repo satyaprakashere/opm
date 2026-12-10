@@ -59,6 +59,17 @@ fetch_binding :: proc(
 	dep: config.Dependency,
 	target_dir: string,
 ) -> (commit_sha: string, success: bool) {
+	// 0. Local workspace path override (e.g. path = "../odin-wasix" with no git URL)
+	if dep.git == "" && dep.path != "" && os.is_dir(dep.path) {
+		fmt.printfln("Installing %s from local workspace path (%s)...", name, dep.path)
+		os.make_directory_all(target_dir)
+		if !copy_dir_contents(dep.path, target_dir) {
+			fmt.eprintfln("Failed to copy local package files for %s from %s", name, dep.path)
+			return "", false
+		}
+		return strings.clone("local-path"), true
+	}
+
 	// Check for bundled bindings for packages without official Odin repos
 	if known, found := lookup_known_package(name); found {
 		if !known.is_official && (dep.git == "" || dep.git == known.git) {
