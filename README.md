@@ -270,3 +270,18 @@ MIT
 | **Where Competitors Excel** | Centralized registries and transitive dependency solvers |
 | **Our Sovereign Advantage** | Zero-bloat Odin package manager with C/Rust binding generation |
 | **Next Gap-Closing Targets** | Lockfile integrity verification, offline vendor cache, and semantic diffing |
+
+---
+
+## 🧠 Cognitive Architecture (सांख्य एवं वेदान्त)
+
+Aligned with [samkhya_vedanta_cognitive_architecture_directive.md](../plans/active/samkhya_vedanta_cognitive_architecture_directive.md):
+
+| Layer / Faculty | Role in `opm/` |
+| :--- | :--- |
+| **अन्तःकरण: बुद्धि / महत्** | Dependency version solver, C/Rust header AST analyzer, and bindgen rules |
+| **अन्तःकरण: अहङ्कार** | Package manifest (`opm.toml`) isolation and local path override boundaries |
+| **अन्तःकरण: मनस्** | CLI subcommand router (`install`, `bindgen`, `build`) |
+| **अन्तःकरण: चित्त** | Local vendor cache, lockfile state, and generated `.odin` binding files |
+| **बाह्यकरण (ज्ञानेन्द्रिय / कर्मेन्द्रिय)** | `opm.toml` & C/Rust headers (ingress) → `.odin` FFI bindings & `odin` invocations (egress) |
+| **पञ्चकोश** | **अन्नमय** (cached source tarballs) → **प्राणमय** (fetch/bindgen pipeline) → **मनोमय** (CLI UX) → **विज्ञानमय** (ABI type mapping) → **आनन्दमय** (reproducible package graph) |
